@@ -1,0 +1,27 @@
+# Rawlins Law Firm, LLC — Project Rules
+
+## Stack & Architecture
+- React 19 + TypeScript (strict) + Vite + Tailwind CSS v3 + Framer Motion + Lucide React.
+- Single-page application with History API routing between `/` (public landing site) and `/admin` (simulated Client Portal / CMS).
+- Centralize all editable site copy, contact data, practice areas, quote, and legal notices inside `SiteContentContext` hydrated from `localStorage` with fallback to `src/data/defaultSiteContent.ts`.
+- Never implement or claim real authentication inside `/admin`. It is explicitly a **Demo Mode (Simulated)** client-side preview.
+
+## Visual Direction & Typography
+- Boutique Texas legal aesthetic: authoritative, calm, high-contrast.
+- Primary Navy: `#0F1E36` (`navy-900`) and `#091324` (`navy-950`).
+- Surfaces: Off-White `#F8F9FA` (`surface`), White `#FFFFFF`, Slate borders `#E2E8F0`.
+- Accent: Muted Gold/Amber `#B89146` (`gold-500`), hover `#9E7A35` (`gold-600`).
+- Typography (Google Fonts): `Playfair Display` (`font-serif`) for headings and editorial quotes; `Inter` (`font-sans`) for body, UI, forms, and CMS.
+- Icons: `lucide-react` exclusively.
+
+## Strict Prohibitions & UX Rules
+- Zero native browser dialogs (`alert()`, `confirm()`, `prompt()`). Always use custom Tailwind `ToastContainer` and `ConfirmModal`.
+- Respect reduced motion preferences via `<MotionConfig reducedMotion="user">` at the app root.
+- Preserve authentic Rawlins Law Firm, LLC contact data, Texas statewide coverage, and legal compliance notices (Attorney Advertising, Non-Confidentiality / Conflict-of-Interest warning).
+- Maintain copy accuracy in US legal English (no typos such as "Represenation", "If you car", "almost certainty", "able to recovery").
+- General inquiries route to `info@rawfirm.com`; direct attorney contact is clearly labeled as `JRawlins@RawFirm.com`.
+
+## Hosting & Security (Vercel)
+- Deploy as static SPA (`dist/`) with `vercel.json` SPA fallback rewrite (`/(.*) -> /index.html`), security headers, and immutable asset caching.
+- Use `VITE_*` prefix only for non-secret public configuration (e.g., `VITE_CONTACT_WEBHOOK_URL`). Never expose secrets or private keys in client code.
+- Production deployment only occurs on explicit user command.
