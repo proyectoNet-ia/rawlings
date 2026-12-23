@@ -2,17 +2,65 @@ import { ArrowRight, Check, Clock, Mail, MapPin, Phone, UserRound } from 'lucide
 import { useSiteContent } from '../../context/SiteContentContext';
 import { FadeInSection } from './FadeInSection';
 
+interface PartnerCardProps {
+  name: string;
+  title: string;
+  credentials: string;
+  photoUrl: string;
+  placeholderLabel: string;
+}
+
+function PartnerPortraitCard({
+  name,
+  title,
+  credentials,
+  photoUrl,
+  placeholderLabel,
+}: PartnerCardProps) {
+  const hasPhoto = Boolean(photoUrl?.trim());
+
+  return (
+    <div className="legal-card-shadow flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-surface">
+      <div className="relative aspect-square w-full overflow-hidden bg-navy-900">
+        {hasPhoto ? (
+          <img
+            src={photoUrl}
+            alt={`${name} — ${title}`}
+            className="h-full w-full object-cover object-top"
+          />
+        ) : (
+          <div className="hero-patina-bg flex h-full w-full flex-col items-center justify-center px-5 text-center text-white">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold-400/60 bg-navy-950/60 text-gold-400 shadow-inner">
+              <UserRound className="h-8 w-8" />
+            </div>
+            <p className="mt-3.5 font-serif text-base font-semibold tracking-wide text-white">
+              {name}
+            </p>
+            <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-gold-400">
+              {placeholderLabel}
+            </p>
+          </div>
+        )}
+      </div>
+      <div className="flex-1 border-t border-slate-200 bg-white px-4 py-3.5">
+        <h3 className="font-serif text-base font-semibold text-navy-900">{name}</h3>
+        <p className="mt-0.5 text-xs font-medium text-gold-600">{title}</p>
+        <p className="mt-1.5 text-[11px] text-slate-500">{credentials}</p>
+      </div>
+    </div>
+  );
+}
+
 export function OverviewStrip() {
   const { content } = useSiteContent();
-  const hasPhoto = Boolean(content.overview.founderPhotoUrl?.trim());
 
   return (
     <section id="about" className="border-b border-slate-200 bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Top Row: Firm Overview + Founder Portrait (balanced heights) */}
+        {/* Top Row: Firm Overview + Dual Partner Portraits (balanced heights) */}
         <FadeInSection className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Firm Overview */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600">
               {content.overview.eyebrow}
             </p>
@@ -39,44 +87,22 @@ export function OverviewStrip() {
             </ul>
           </div>
 
-          {/* Right Column: Founder Portrait Card */}
-          <aside className="lg:col-span-5">
-            <div className="legal-card-shadow overflow-hidden rounded-xl border border-slate-200 bg-surface">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-navy-900">
-                {hasPhoto ? (
-                  <img
-                    src={content.overview.founderPhotoUrl}
-                    alt={`${content.overview.founderName} — ${content.overview.founderTitle}`}
-                    className="h-full w-full object-cover object-top"
-                  />
-                ) : (
-                  <div className="hero-patina-bg flex h-full w-full flex-col items-center justify-center px-6 text-center text-white">
-                    <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-gold-400/60 bg-navy-950/60 text-gold-400 shadow-inner">
-                      <UserRound className="h-10 w-10" />
-                    </div>
-                    <p className="mt-4 font-serif text-lg font-semibold tracking-wide text-white">
-                      {content.overview.founderName}
-                    </p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.16em] text-gold-400">
-                      Founder Portrait
-                    </p>
-                  </div>
-                )}
-              </div>
-              <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-white px-5 py-4">
-                <div>
-                  <h3 className="font-serif text-lg font-semibold text-navy-900">
-                    {content.overview.founderName}
-                  </h3>
-                  <p className="text-xs font-medium text-gold-600">
-                    {content.overview.founderTitle}
-                  </p>
-                </div>
-                <p className="text-right text-[11px] font-medium text-slate-500">
-                  {content.overview.founderCredentials}
-                </p>
-              </div>
-            </div>
+          {/* Right Column: Dual Leadership Portraits (Founder + Partner) */}
+          <aside className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6">
+            <PartnerPortraitCard
+              name={content.overview.founderName}
+              title={content.overview.founderTitle}
+              credentials={content.overview.founderCredentials}
+              photoUrl={content.overview.founderPhotoUrl}
+              placeholderLabel="Founder Portrait"
+            />
+            <PartnerPortraitCard
+              name={content.overview.partnerName}
+              title={content.overview.partnerTitle}
+              credentials={content.overview.partnerCredentials}
+              photoUrl={content.overview.partnerPhotoUrl}
+              placeholderLabel="Partner Portrait"
+            />
           </aside>
         </FadeInSection>
 

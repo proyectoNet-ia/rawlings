@@ -63,6 +63,10 @@ export interface SiteContent {
     founderTitle: string;
     founderCredentials: string;
     founderPhotoUrl: string;
+    partnerName: string;
+    partnerTitle: string;
+    partnerCredentials: string;
+    partnerPhotoUrl: string;
   };
   practiceAreas: PracticeArea[];
   teamSection: {

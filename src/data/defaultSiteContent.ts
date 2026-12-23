@@ -19,7 +19,7 @@ export const defaultSiteContent: SiteContent = {
     eyebrow: 'About the Firm',
     headline: 'Direct Attorney Attention Without Big-Firm Overhead',
     bodyPrimary:
-      'Led by attorney Jonathan Rawlins, Rawlins Adams Law Firm, PLLC serves clients throughout Texas from our principal office in Dallas. We focus on clear communication, honest case evaluations, and practical strategies aligned with your goals and budget.',
+      'Led by partners Jonathan Rawlins and Taylor Adams, Rawlins Adams Law Firm, PLLC serves clients throughout Texas from our principal office in Dallas. We focus on clear communication, honest case evaluations, and practical strategies aligned with your goals and budget.',
     bodySecondary:
       'Whether you are pursuing compensation after an accident, challenging an unfair insurance carrier decision, organizing a new Texas business, or preparing a will to protect your family, you receive candid counsel from day one.',
     highlights: [
@@ -29,9 +29,13 @@ export const defaultSiteContent: SiteContent = {
       'Statewide representation across Texas courts and negotiations',
     ],
     founderName: 'Jonathan Rawlins',
-    founderTitle: 'Founder & Managing Attorney',
+    founderTitle: 'Founder & Managing Partner',
     founderCredentials: 'Licensed in Texas · Principal Office in Dallas',
     founderPhotoUrl: '',
+    partnerName: 'Taylor Adams',
+    partnerTitle: 'Partner',
+    partnerCredentials: 'Licensed in Texas · Principal Office in Dallas',
+    partnerPhotoUrl: '',
   },
   practiceAreas: [
     {
@@ -95,12 +99,23 @@ export const defaultSiteContent: SiteContent = {
     {
       id: 'member-1',
       name: 'Jonathan Rawlins',
-      role: 'Founder & Managing Attorney',
+      role: 'Founder & Managing Partner',
       bio: 'Leads litigation and estate planning matters statewide across Texas with a focus on straightforward counsel and disciplined advocacy.',
       photoUrl: '',
       linkedinUrl: 'https://www.linkedin.com',
       twitterUrl: '',
       email: 'JRawlins@RawFirm.com',
+      enabled: true,
+    },
+    {
+      id: 'member-taylor-adams',
+      name: 'Taylor Adams',
+      role: 'Partner',
+      bio: 'Dedicated Texas attorney partnering closely with clients on strategic representation, dispute resolution, and tailored legal solutions.',
+      photoUrl: '',
+      linkedinUrl: 'https://www.linkedin.com',
+      twitterUrl: '',
+      email: 'info@rawfirm.com',
       enabled: true,
     },
     {

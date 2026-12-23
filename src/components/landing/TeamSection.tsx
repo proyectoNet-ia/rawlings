@@ -55,7 +55,9 @@ export function TeamSection() {
             whileInView="visible"
             viewport={{ once: true, amount: 'some' }}
             className={`mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 ${
-              visibleMembers.length === 2 ? 'lg:mx-auto lg:max-w-4xl lg:grid-cols-2' : 'lg:grid-cols-3'
+              visibleMembers.length === 2 || visibleMembers.length === 4
+                ? 'lg:mx-auto lg:max-w-5xl lg:grid-cols-2'
+                : 'lg:grid-cols-3'
             }`}
           >
             {visibleMembers.map((member) => {

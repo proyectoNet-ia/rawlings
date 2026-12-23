@@ -5,7 +5,11 @@ import { useSiteContent } from '../../context/SiteContentContext';
 export function HeroEditor() {
   const { content, updateContent, showToast } = useSiteContent();
 
-  const handleFounderFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageFileChange = (
+    field: 'founderPhotoUrl' | 'partnerPhotoUrl',
+    label: string,
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
     const file = event.target.files?.[0];
     if (!file) return;
     if (file.size > 1.5 * 1024 * 1024) {
@@ -17,9 +21,9 @@ export function HeroEditor() {
       if (typeof reader.result === 'string') {
         updateContent((prev) => ({
           ...prev,
-          overview: { ...prev.overview, founderPhotoUrl: reader.result as string },
+          overview: { ...prev.overview, [field]: reader.result as string },
         }));
-        showToast('Founder photo updated in preview.', 'success');
+        showToast(`${label} updated in preview.`, 'success');
       }
     };
     reader.readAsDataURL(file);
@@ -333,7 +337,9 @@ export function HeroEditor() {
           </div>
 
           <div className="border-t border-slate-200 pt-5">
-            <h3 className="text-sm font-semibold text-navy-900">Founder Portrait Card</h3>
+            <h3 className="text-sm font-semibold text-navy-900">
+              Founder &amp; Partner Portrait Cards
+            </h3>
             <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
                 <label htmlFor="cms-founder-name" className={labelClass}>
@@ -373,7 +379,7 @@ export function HeroEditor() {
 
               <div className="md:col-span-2">
                 <label htmlFor="cms-founder-credentials" className={labelClass}>
-                  Credentials / Jurisdiction Line
+                  Founder Credentials / Jurisdiction Line
                 </label>
                 <input
                   id="cms-founder-credentials"
@@ -417,7 +423,7 @@ export function HeroEditor() {
                     <input
                       type="file"
                       accept="image/*"
-                      onChange={handleFounderFileChange}
+                      onChange={(e) => handleImageFileChange('founderPhotoUrl', 'Founder photo', e)}
                       className="sr-only"
                     />
                   </label>
@@ -428,6 +434,113 @@ export function HeroEditor() {
                         updateContent((prev) => ({
                           ...prev,
                           overview: { ...prev.overview, founderPhotoUrl: '' },
+                        }))
+                      }
+                      className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50"
+                      title="Clear photo"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                      <span>Clear</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="border-t border-slate-100 pt-4 md:col-span-2" />
+
+              <div>
+                <label htmlFor="cms-partner-name" className={labelClass}>
+                  Partner Name
+                </label>
+                <input
+                  id="cms-partner-name"
+                  type="text"
+                  value={content.overview.partnerName}
+                  onChange={(e) =>
+                    updateContent((prev) => ({
+                      ...prev,
+                      overview: { ...prev.overview, partnerName: e.target.value },
+                    }))
+                  }
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="cms-partner-title" className={labelClass}>
+                  Partner Title
+                </label>
+                <input
+                  id="cms-partner-title"
+                  type="text"
+                  value={content.overview.partnerTitle}
+                  onChange={(e) =>
+                    updateContent((prev) => ({
+                      ...prev,
+                      overview: { ...prev.overview, partnerTitle: e.target.value },
+                    }))
+                  }
+                  className={inputClass}
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label htmlFor="cms-partner-credentials" className={labelClass}>
+                  Partner Credentials / Jurisdiction Line
+                </label>
+                <input
+                  id="cms-partner-credentials"
+                  type="text"
+                  value={content.overview.partnerCredentials}
+                  onChange={(e) =>
+                    updateContent((prev) => ({
+                      ...prev,
+                      overview: { ...prev.overview, partnerCredentials: e.target.value },
+                    }))
+                  }
+                  className={inputClass}
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label htmlFor="cms-partner-photo-url" className={labelClass}>
+                  Partner Photo URL or Local Upload
+                </label>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <input
+                    id="cms-partner-photo-url"
+                    type="text"
+                    placeholder="https://... or upload an image file"
+                    value={
+                      content.overview.partnerPhotoUrl.startsWith('data:')
+                        ? '[Uploaded local image]'
+                        : content.overview.partnerPhotoUrl
+                    }
+                    onChange={(e) =>
+                      updateContent((prev) => ({
+                        ...prev,
+                        overview: { ...prev.overview, partnerPhotoUrl: e.target.value },
+                      }))
+                    }
+                    className={inputClass}
+                  />
+                  <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-300 bg-surface px-4 py-2 text-xs font-semibold text-navy-900 transition hover:bg-slate-100">
+                    <Upload className="h-3.5 w-3.5 text-gold-600" />
+                    <span>Upload Photo</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handleImageFileChange('partnerPhotoUrl', 'Partner photo', e)}
+                      className="sr-only"
+                    />
+                  </label>
+                  {content.overview.partnerPhotoUrl && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateContent((prev) => ({
+                          ...prev,
+                          overview: { ...prev.overview, partnerPhotoUrl: '' },
                         }))
                       }
                       className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50"
