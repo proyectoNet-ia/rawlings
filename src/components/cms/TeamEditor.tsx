@@ -17,7 +17,7 @@ export function TeamEditor() {
       id: `member-${Date.now()}`,
       name: 'New Team Member',
       role: 'Attorney / Legal Staff',
-      bio: 'Brief overview of their role, background, and how they support clients at Rawlins Law Firm, LLC.',
+      bio: 'Brief overview of their role, background, and how they support clients at Rawlins Adams Law Firm, PLLC.',
       photoUrl: '',
       linkedinUrl: '',
       twitterUrl: '',

@@ -19,7 +19,7 @@ export function PracticeEditor() {
       title: 'New Practice Area',
       summary: 'Concise two-line overview of this legal service.',
       description:
-        'Provide a clear, plain-English description explaining how Rawlins Law Firm, LLC helps clients with this matter.',
+        'Provide a clear, plain-English description explaining how Rawlins Adams Law Firm, PLLC helps clients with this matter.',
       icon: 'scale',
       enabled: true,
     };

@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useMemo, useState } from
 import { defaultSiteContent } from '../data/defaultSiteContent';
 import { SiteContent, ToastItem, ToastType } from '../types/siteContent';
 
-const CONTENT_STORAGE_KEY = 'rawfirm_site_content_v1';
+const CONTENT_STORAGE_KEY = 'rawfirm_site_content_v2';
 const DEMO_AUTH_STORAGE_KEY = 'rawfirm_demo_auth_v1';
 
 function mergeSiteContent(raw: unknown): SiteContent {

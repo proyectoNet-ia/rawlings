@@ -107,7 +107,7 @@ export function ClientPortalPage({ onNavigateHome }: ClientPortalPageProps) {
             <span className="h-6 w-1 rounded-full bg-gold-500" aria-hidden="true" />
             <div>
               <p className="font-serif text-base font-semibold tracking-wide text-white">
-                Rawlins Client Portal
+                Rawlins Adams Client Portal
               </p>
             </div>
             <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/40 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
@@ -230,7 +230,7 @@ export function ClientPortalPage({ onNavigateHome }: ClientPortalPageProps) {
       <ConfirmModal
         open={confirmResetOpen}
         title="Reset All Content to Default?"
-        description="This clears your local browser draft and restores the original Rawlins Law Firm seed data across all sections."
+        description="This clears your local browser draft and restores the original Rawlins Adams Law Firm, PLLC seed data across all sections."
         confirmLabel="Reset to Default"
         destructive
         onConfirm={() => {

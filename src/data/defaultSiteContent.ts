@@ -2,7 +2,7 @@ import { SiteContent } from '../types/siteContent';
 
 export const defaultSiteContent: SiteContent = {
   brand: {
-    firmName: 'RAWLINS LAW FIRM, LLC',
+    firmName: 'RAWLINS ADAMS LAW FIRM, PLLC',
     tagline: 'Texas Boutique Litigation & Estate Planning',
     attorneyName: 'Jonathan Rawlins',
     statewideBadge: 'Texas Statewide Representation',
@@ -19,7 +19,7 @@ export const defaultSiteContent: SiteContent = {
     eyebrow: 'About the Firm',
     headline: 'Direct Attorney Attention Without Big-Firm Overhead',
     bodyPrimary:
-      'Led by attorney Jonathan Rawlins, Rawlins Law Firm, LLC serves clients throughout Texas from our principal office in Dallas. We focus on clear communication, honest case evaluations, and practical strategies aligned with your goals and budget.',
+      'Led by attorney Jonathan Rawlins, Rawlins Adams Law Firm, PLLC serves clients throughout Texas from our principal office in Dallas. We focus on clear communication, honest case evaluations, and practical strategies aligned with your goals and budget.',
     bodySecondary:
       'Whether you are pursuing compensation after an accident, challenging an unfair insurance carrier decision, organizing a new Texas business, or preparing a will to protect your family, you receive candid counsel from day one.',
     highlights: [
@@ -89,7 +89,7 @@ export const defaultSiteContent: SiteContent = {
     eyebrow: 'Our Team',
     headline: 'Dedicated Legal Professionals Serving Texas',
     subheadline:
-      'Meet the people behind Rawlins Law Firm, LLC—committed to responsive communication, thorough preparation, and candid client advocacy.',
+      'Meet the people behind Rawlins Adams Law Firm, PLLC—committed to responsive communication, thorough preparation, and candid client advocacy.',
   },
   teamMembers: [
     {
@@ -148,7 +148,7 @@ export const defaultSiteContent: SiteContent = {
     {
       id: 't-2',
       quote:
-        'When we launched our LLC, we wanted more than generic online forms. Rawlins Law Firm drafted a clear operating agreement tailored to our partnership and walked us through every liability protection step in plain English.',
+        'When we launched our LLC, we wanted more than generic online forms. Rawlins Adams Law Firm drafted a clear operating agreement tailored to our partnership and walked us through every liability protection step in plain English.',
       clientName: 'Elena & David R.',
       location: 'Plano, TX',
       practiceArea: 'Business Organization',
@@ -202,15 +202,15 @@ export const defaultSiteContent: SiteContent = {
     formIntro:
       'Share a brief overview of your legal matter. Our team will review your inquiry and respond within one business day.',
     nonConfidentialityNotice:
-      'Important Notice: Submitting this form does not create an attorney-client relationship. Please do not include confidential or sensitive details in your initial message. If Rawlins Law Firm, LLC represents an opposing party, we may have a duty to disclose unsolicited information to our existing client.',
+      'Important Notice: Submitting this form does not create an attorney-client relationship. Please do not include confidential or sensitive details in your initial message. If Rawlins Adams Law Firm, PLLC represents an opposing party, we may have a duty to disclose unsolicited information to our existing client.',
   },
   legal: {
     statewideLicensingNote:
       'Licensed in Texas. Principal office in Dallas, serving clients statewide across Texas.',
     billingTermsSummary:
-      'Depending on the nature of your matter, Rawlins Law Firm, LLC offers hourly or contingency fee arrangements. Applicable retainers are payable upfront. Final statements include pass-through case expenses such as copies, court filing fees, couriers, and third-party legal research tools.',
+      'Depending on the nature of your matter, Rawlins Adams Law Firm, PLLC offers hourly or contingency fee arrangements. Applicable retainers are payable upfront. Final statements include pass-through case expenses such as copies, court filing fees, couriers, and third-party legal research tools.',
     attorneyAdvertisingNotice:
       'Attorney Advertising. The information on this website is for general informational purposes only, does not constitute legal advice, and does not establish an attorney-client relationship. Prior results do not guarantee a similar outcome.',
-    copyrightText: '© 2026 Rawlins Law Firm, LLC. All rights reserved.',
+    copyrightText: '© 2026 Rawlins Adams Law Firm, PLLC. All rights reserved.',
   },
 };
