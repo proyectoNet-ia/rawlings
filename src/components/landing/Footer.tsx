@@ -10,7 +10,7 @@ export function Footer({ onNavigateAdmin }: FooterProps) {
 
   return (
     <footer className="border-t-2 border-gold-500 bg-navy-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-6 md:py-14 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Licensing */}
           <div className="lg:col-span-4">

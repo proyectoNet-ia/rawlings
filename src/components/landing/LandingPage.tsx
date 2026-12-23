@@ -9,6 +9,7 @@ import { EditorialQuote } from './EditorialQuote';
 import { ConversionCtaBanner } from './ConversionCtaBanner';
 import { ContactSection } from './ContactSection';
 import { Footer } from './Footer';
+import { MobileActionBar } from './MobileActionBar';
 
 interface LandingPageProps {
   onNavigateAdmin: () => void;
@@ -42,6 +43,7 @@ export function LandingPage({ onNavigateAdmin }: LandingPageProps) {
         />
       </main>
       <Footer onNavigateAdmin={onNavigateAdmin} />
+      <MobileActionBar />
     </div>
   );
 }

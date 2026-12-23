@@ -51,7 +51,7 @@ export function ConversionCtaBanner() {
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
               href="#contact"
-              className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gold-500 px-8 py-4 text-base font-bold text-navy-950 shadow-xl shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-400 sm:w-auto"
+              className="btn-gold-sheen group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gold-500 px-8 py-4 text-base font-bold text-navy-950 shadow-xl shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-400 sm:w-auto"
             >
               <span>{content.ctaBanner.primaryCtaLabel}</span>
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />

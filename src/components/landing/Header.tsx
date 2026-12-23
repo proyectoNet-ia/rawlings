@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useScroll } from 'framer-motion';
 import { Clock, Lock, MapPin, Menu, Phone, X } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
 
@@ -7,15 +7,46 @@ interface HeaderProps {
   onNavigateAdmin: () => void;
 }
 
+const SECTION_IDS = ['about', 'team', 'services', 'contact'] as const;
+
 export function Header({ onNavigateAdmin }: HeaderProps) {
   const { content } = useSiteContent();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
+  const { scrollYProgress } = useScroll();
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+
+    SECTION_IDS.forEach((id) => {
+      const element = document.getElementById(id);
+      if (!element) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSection(id);
+            }
+          });
+        },
+        { rootMargin: '-32% 0px -52% 0px', threshold: 0.01 }
+      );
+
+      observer.observe(element);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((observer) => observer.disconnect());
+    };
+  }, []);
 
   const navLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Team', href: '#team' },
-    { label: 'Services', href: '#services' },
-    { label: 'Contact', href: '#contact' },
+    { id: 'about', label: 'About', href: '#about' },
+    { id: 'team', label: 'Team', href: '#team' },
+    { id: 'services', label: 'Services', href: '#services' },
+    { id: 'contact', label: 'Contact', href: '#contact' },
   ];
 
   const handleNavClick = () => {
@@ -76,17 +107,29 @@ export function Header({ onNavigateAdmin }: HeaderProps) {
             </span>
           </a>
 
-          {/* Desktop Nav */}
+          {/* Desktop Nav with Active Section Indicator */}
           <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-slate-700 transition hover:text-navy-900"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`relative py-1 text-sm font-medium transition ${
+                    isActive ? 'text-navy-900' : 'text-slate-600 hover:text-navy-900'
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="header-active-indicator"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-gold-500"
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Desktop Actions */}
@@ -137,7 +180,9 @@ export function Header({ onNavigateAdmin }: HeaderProps) {
                     key={link.href}
                     href={link.href}
                     onClick={handleNavClick}
-                    className="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-800 transition hover:bg-slate-50"
+                    className={`block rounded-lg px-3 py-2.5 text-base font-medium transition hover:bg-slate-50 ${
+                      activeSection === link.id ? 'bg-gold-100/60 text-navy-900' : 'text-slate-800'
+                    }`}
                   >
                     {link.label}
                   </a>
@@ -166,6 +211,13 @@ export function Header({ onNavigateAdmin }: HeaderProps) {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Scroll-linked 2px Gold Reading Progress Bar */}
+        <motion.div
+          style={{ scaleX: scrollYProgress }}
+          className="h-[2px] w-full origin-left bg-gradient-to-r from-gold-600 via-gold-400 to-gold-500"
+          aria-hidden="true"
+        />
       </header>
     </>
   );
