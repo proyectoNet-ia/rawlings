@@ -54,10 +54,12 @@ export function TeamSection() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 'some' }}
-            className={`mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 ${
-              visibleMembers.length === 2 || visibleMembers.length === 4
-                ? 'lg:mx-auto lg:max-w-5xl lg:grid-cols-2'
-                : 'lg:grid-cols-3'
+            className={`mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 ${
+              visibleMembers.length === 2
+                ? 'lg:mx-auto lg:max-w-4xl lg:grid-cols-2'
+                : visibleMembers.length === 4
+                  ? 'lg:grid-cols-4'
+                  : 'lg:grid-cols-3'
             }`}
           >
             {visibleMembers.map((member) => {
@@ -94,8 +96,8 @@ export function TeamSection() {
                   </div>
 
                   {/* Member Details */}
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-serif text-xl font-semibold text-navy-900">
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-serif text-lg font-semibold text-navy-900">
                       {member.name}
                     </h3>
                     <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-gold-600">
